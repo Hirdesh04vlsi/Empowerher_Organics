@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmpowHer Organics - Rooted in Nature for Your Incredible Health</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background Elements */
+        .floating-leaves {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .leaf {
+            position: absolute;
+            font-size: 2rem;
+            animation: float 15s infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(-100px) rotate(0deg); }
+            50% { transform: translateY(50vh) rotate(180deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+
+        header {
+            background: linear-gradient(135deg, #2d5016 0%, #4a7c2c 50%, #2d5016 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from { transform: translateX(-100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: white;
+            padding: 5px;
+            transition: transform 0.3s;
+            box-shadow: 0 0 20px rgba(255, 20, 147, 0.5);
+        }
+
+        .logo-img:hover {
+            transform: rotate(360deg) scale(1.1);
+        }
+
+        .logo-text h1 {
+            font-size: 1.6rem;
+            color: #ff1493;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: #ff69b4;
+            margin: 0;
+            font-weight: 600;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 600;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ff69b4;
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: #ff69b4;
+            transform: translateY(-2px);
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.8rem;
+            transition: transform 0.3s;
+        }
+
+        .cart-icon:hover {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: linear-gradient(135deg, #ff1493, #ff69b4);
+            color: white;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .hero {
+            margin-top: 80px;
+            background: linear-gradient(135deg, rgba(45, 80, 22, 0.8), rgba(74, 124, 44, 0.8)), 
+                        url('https://images.unsplash.com/photo-1540420773420-3366772f4999?w=1600') center/cover;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveBackground 20s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+        }
+
+        @keyframes fadeInUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .hero-content p {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            animation: fadeInUp 1s ease-out 0.2s both;
+            color: #ff69b4;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-tagline {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            font-style: italic;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+            color: white;
+            padding: 1.3rem 3.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.5);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.6s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(255, 20, 147, 0.6);
+        }
+
+        .features {
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            background: linear-gradient(135deg, #2d5016, #ff1493);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 4rem;
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9f5 100%);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.4s;
+            border: 2px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(255, 20, 147, 0.3);
+            border-color: #ff69b4;
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .feature-card h3 {
+            color: #2d5016;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .products-preview {
+            background: linear-gradient(135deg, #f8f9f5 0%, #fff5f8 50%, #f8f9f5 100%);
+            padding: 5rem 2rem;
+            position: relative;
+        }
+
+        .products-grid {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: all 0.4s;
+            border: 3px solid transparent;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px) rotate(1deg);
+            box-shadow: 0 20px 60px rgba(255, 20, 147, 0.3);
+            border-color: #ff69b4;
+        }
+
+        .product-image {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent, rgba(255,20,147,0.2));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .product-card:hover .product-image::before {
+            opacity: 1;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #4a7c2c 0%, #5fa037 100%);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .product-info {
+            padding: 2rem;
+        }
+
+        .product-info h3 {
+            color: #2d5016;
+            margin-bottom: 0.8rem;
+            font-size: 1.4rem;
+        }
+
+        .product-desc {
+            color: #666;
+            font-size: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .price {
+            color: #ff1493;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(255, 20, 147, 0.2);
+        }
+
+        .quantity-selector {
+            display: flex;
+            gap: 0.6rem;
+            margin: 1.2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .qty-btn {
+            padding: 0.6rem 1.2rem;
+            border: 3px solid #4a7c2c;
+            background: white;
+            color: #4a7c2c;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .qty-btn.active {
+            background: linear-gradient(135deg, #4a7c2c 0%, #5fa037 100%);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .qty-btn:hover {
+            background: #4a7c2c;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .add-to-cart {
+            background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 35px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(255, 20, 147, 0.4);
+            width: 100%;
+        }
+
+        .add-to-cart:hover {
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(255, 20, 147, 0.5);
+        }
+
+        .cart-sidebar {
+            position: fixed;
+            right: -450px;
+            top: 0;
+            width: 450px;
+            height: 100%;
+            background: white;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.2);
+            transition: right 0.4s ease;
+            z-index: 2000;
+            overflow-y: auto;
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            background: linear-gradient(135deg, #2d5016 0%, #4a7c2c 100%);
+            color: white;
+            padding: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-cart {
+            cursor: pointer;
+            font-size: 2rem;
+            transition: transform 0.3s;
+        }
+
+        .close-cart:hover {
+            transform: rotate(90deg) scale(1.2);
+        }
+
+        .cart-items {
+            padding: 1.5rem;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1.5rem;
+            border-bottom: 2px solid #f0f0f0;
+            transition: background 0.3s;
+        }
+
+        .cart-item:hover {
+            background: #f8f9f5;
+        }
+
+        .cart-item-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 15px;
+            object-fit: cover;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-total {
+            padding: 2rem;
+            background: linear-gradient(135deg, #f8f9f5, #fff5f8);
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: center;
+            color: #2d5016;
+        }
+
+        .checkout-btn {
+            background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+            color: white;
+            padding: 1.2rem;
+            border: none;
+            width: 90%;
+            margin: 1rem 5%;
+            border-radius: 35px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 20, 147, 0.4);
+            transition: all 0.3s;
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(255, 20, 147, 0.5);
+        }
+
+        .payment-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .payment-modal.active {
+            display: flex;
+        }
+
+        .payment-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 30px;
+            max-width: 550px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: zoomIn 0.4s ease-out;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .qr-code {
+            max-width: 100%;
+            height: auto;
+            margin: 1.5rem 0;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .why-choose {
+            background: linear-gradient(135deg, #2d5016 0%, #4a7c2c 50%, #2d5016 100%);
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9f5 50%, #fff5f8 100%);
+        }
+
+        .about-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .about-intro {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto 4rem;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .leadership-section {
+            margin: 4rem 0;
+        }
+
+        .sub-section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: #2d5016;
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .sub-section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff1493, #ff69b4);
+            border-radius: 2px;
+        }
+
+        .leader-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .leader-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.4s;
+        }
+
+        .leader-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(255, 20, 147, 0.2);
+        }
+
+        .leader-image {
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .leader-info {
+            padding: 2rem;
+        }
+
+        .leader-info h4 {
+            font-size: 1.5rem;
+            color: #2d5016;
+            margin-bottom: 0.5rem;
+        }
+
+        .leader-title {
+            color: #ff1493;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .leader-position {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .leader-message {
+            color: #555;
+            line-height: 1.7;
+            font-style: italic;
+            border-left: 4px solid #ff69b4;
+            padding-left: 1rem;
+            margin-top: 1rem;
+        }
+
+        .farmers-section {
+            margin: 5rem 0;
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .farmers-showcase {
+            margin-top: 2rem;
+        }
+
+        .farmers-image {
+            width: 100%;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .farmers-description {
+            text-align: left;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .farmers-description p {
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .location-info {
+            background: linear-gradient(135deg, #f8f9f5, #fff5f8);
+            padding: 1rem;
+            border-radius: 10px;
+            border-left: 5px solid #4a7c2c;
+            font-size: 1.1rem;
+        }
+
+        .mission-vision {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+            margin: 4rem 0;
+        }
+
+        .mv-card {
+            background: linear-gradient(135deg, #ffffff, #f8f9f5);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+        }
+
+        .mv-card:hover {
+            border-color: #ff69b4;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 20, 147, 0.2);
+        }
+
+        .mv-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .mv-card h3 {
+            color: #2d5016;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .mv-card p {
+            color: #555;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .team-section {
+            margin: 4rem 0;
+            text-align: center;
+        }
+
+        .impact-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #4a7c2c, #5fa037);
+            padding: 2.5rem 1.5rem;
+            border-radius: 20px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(74, 124, 44, 0.3);
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(74, 124, 44, 0.4);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .acknowledgment {
+            margin: 5rem 0;
+            background: linear-gradient(135deg, #2d5016, #4a7c2c);
+            padding: 4rem 3rem;
+            border-radius: 20px;
+            color: white;
+        }
+
+        .ack-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .ack-content > p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .ack-logos {
+            display: grid;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .ack-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .ack-item h4 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #ff69b4;
+        }
+
+        .ack-item p {
+            line-height: 1.7;
+            opacity: 0.95;
+        }
+
+        .ack-footer {
+            text-align: center;
+            font-style: italic;
+            margin-top: 2rem;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .benefits-grid {
+            max-width: 1400px;
+            margin: 2rem auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .benefit-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 2.5rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .benefit-item:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.05);
+            border-color: #ff69b4;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #1a2f0e 0%, #2d5016 100%);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .empty-cart-msg {
+            text-align: center;
+            padding: 3rem;
+            color: #999;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+
+            .logo-text h1 {
+                font-size: 1.2rem;
+            }
+
+            .feature-grid, .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-leaves">
+        <div class="leaf" style="left: 10%; animation-delay: 0s;">🍃</div>
+        <div class="leaf" style="left: 30%; animation-delay: 3s;">🌿</div>
+        <div class="leaf" style="left: 50%; animation-delay: 6s;">🍃</div>
+        <div class="leaf" style="left: 70%; animation-delay: 9s;">🌿</div>
+        <div class="leaf" style="left: 90%; animation-delay: 12s;">🍃</div>
+    </div>
+
+    <header>
+        <nav>
+            <div class="logo-container">
+                <img src="https://i.ibb.co/9hXLKYQ/empowerher-full-logo.png" alt="EmpowHer Organics" class="logo-img">
+                <div class="logo-text">
+                    <h1>EMPOWHER ORGANICS</h1>
+                    <p>Rooted in Nature for Your Incredible Health</p>
+                </div>
+            </div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#benefits">Benefits</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li>
+                    <div class="cart-icon" onclick="toggleCart()">
+                        🛒
+                        <span class="cart-count" id="cartCount">0</span>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Fresh, Organic & Pure</h1>
+            <p>EMPOWHER ORGANICS</p>
+            <p class="hero-tagline">Rooted in Nature for Your Incredible Health</p>
+            <a href="#products" class="cta-button">🛒 Shop Now</a>
+        </div>
+    </section>
+
+    <section class="features">
+        <h2 class="section-title">Why Choose EmpowHer Organics?</h2>
+        <p class="section-subtitle">Pure, Fresh, and Delivered with Love ❤️</p>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🌱</div>
+                <h3>100% Certified Organic</h3>
+                <p>No pesticides, no chemicals - just pure nature. All vegetables are certified organic and grown using sustainable farming practices that protect both your health and the environment.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚚</div>
+                <h3>Fresh Daily Delivery</h3>
+                <p>Farm to your doorstep within 24 hours. We ensure maximum freshness and nutritional value in every delivery, maintaining cold chain throughout transport.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👩‍🌾</div>
+                <h3>Women Empowerment</h3>
+                <p>Supporting local women farmers and their families. Every purchase helps empower rural women entrepreneurs and create sustainable livelihoods.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💚</div>
+                <h3>Eco-Friendly Packaging</h3>
+                <p>100% biodegradable packaging. We care for the planet as much as we care for your health. Zero plastic, maximum sustainability.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Best Prices Guaranteed</h3>
+                <p>Direct from farm means no middlemen. Enjoy premium organic vegetables at competitive prices that benefit both you and farmers.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✅</div>
+                <h3>Quality Guaranteed</h3>
+                <p>Every vegetable is handpicked and quality-checked by experts. 100% satisfaction guaranteed or money back - no questions asked.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="products-preview" id="products">
+        <h2 class="section-title">Our Fresh Organic Vegetables</h2>
+        <p class="section-subtitle">Handpicked from local farms, delivered fresh to your home 🏡</p>
+        <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+    <section class="about-section" id="about">
+        <div class="about-container">
+            <h2 class="section-title">About EmpowHer Organics</h2>
+            <p class="section-subtitle">A DST-Funded Initiative for Women Empowerment & Organic Agriculture</p>
+            
+            <div class="about-intro">
+                <p>EmpowHer Organics is a pioneering startup established under the prestigious <strong>Department of Science and Technology (DST)</strong> project. Our mission is to empower rural women farmers while promoting organic agriculture and sustainable farming practices in Dadri, Uttar Pradesh.</p>
+            </div>
+
+            <div class="leadership-section">
+                <h3 class="sub-section-title">Our Leadership Team</h3>
+                
+                <div class="leader-grid">
+                    <div class="leader-card">
+                        <div class="leader-image" style="background-image: url('https://via.placeholder.com/300x300/8B4789/ffffff?text=Dr+Gayatri+Sakya')"></div>
+                        <div class="leader-info">
+                            <h4>Dr. Gayatri Sakya</h4>
+                            <p class="leader-title">Principal Investigator (PI)</p>
+                            <p class="leader-position">Assistant Registrar Research, JSS University Noida</p>
+                            <p class="leader-message">"EmpowHer Organics represents our commitment to creating sustainable livelihoods for rural women through organic farming. This DST-funded project is transforming lives by combining traditional agricultural wisdom with modern organic practices, ensuring food security and economic independence for women farmers in Dadri."</p>
+                        </div>
+                    </div>
+
+                    <div class="leader-card">
+                        <div class="leader-image" style="background-image: url('https://via.placeholder.com/300x300/4a7c2c/ffffff?text=Dr+Monika+Malik')"></div>
+                        <div class="leader-info">
+                            <h4>Dr. Monika Malik</h4>
+                            <p class="leader-title">Co-Principal Investigator (Co-PI)</p>
+                            <p class="leader-position">Professor, JSS Academy of Technical Education Noida</p>
+                            <p class="leader-message">"Our vision is to create a sustainable ecosystem where women farmers become entrepreneurs. Through organic farming techniques and direct market access, we're building a model that can be replicated across India, ensuring both environmental sustainability and women's economic empowerment."</p>
+                        </div>
+                    </div>
+
+                    <div class="leader-card">
+                        <div class="leader-image" style="background-image: url('https://via.placeholder.com/300x300/ff1493/ffffff?text=Dr+Chhaya+Grover')"></div>
+                        <div class="leader-info">
+                            <h4>Dr. Chhaya Grover</h4>
+                            <p class="leader-title">Co-Principal Investigator (Co-PI)</p>
+                            <p class="leader-position">Professor, JSS Academy of Technical Education Noida</p>
+                            <p class="leader-message">"EmpowHer Organics is more than a business—it's a movement. We're proud to support women farmers in Kot Village, helping them gain financial independence while providing communities with access to pure, organic vegetables. This project showcases the powerful impact of science and technology in rural development."</p>
+                        </div>
+                    </div>
+
+                    <div class="leader-card">
+                        <div class="leader-image" style="background-image: url('https://via.placeholder.com/300x300/2d5016/ffffff?text=Somay+Raj+Singh')"></div>
+                        <div class="leader-info">
+                            <h4>Mr. Somay Raj Singh</h4>
+                            <p class="leader-title">Project & Research Associate</p>
+                            <p class="leader-position">Operations & Community Liaison</p>
+                            <p class="leader-message">"Working directly with our women farmers in Kot Village has been an incredible journey. Every day, I witness their dedication to producing the finest organic vegetables. EmpowHer Organics is not just about selling vegetables—it's about changing lives, one harvest at a time."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="farmers-section">
+                <h3 class="sub-section-title">Our Women Farmers - The Heart of EmpowHer</h3>
+                <div class="farmers-showcase">
+                    <img src="https://via.placeholder.com/1200x600/4a7c2c/ffffff?text=Women+Farmers+of+Kot+Village" alt="Women Farmers of Kot Village" class="farmers-image">
+                    <div class="farmers-description">
+                        <p><strong>Meet the inspiring women farmers of Kot Village, Dadri, Uttar Pradesh!</strong></p>
+                        <p>These dedicated women are the backbone of EmpowHer Organics. Through our DST-funded project, they have been trained in organic farming techniques, sustainable agriculture practices, and direct marketing skills. They grow fresh, chemical-free vegetables using traditional wisdom combined with modern organic methods.</p>
+                        <p>From seed to harvest, these women pour their heart and soul into every vegetable. Their produce isn't just organic—it's grown with love, care, and a commitment to providing healthy food for families across the region.</p>
+                        <p class="location-info">📍 <strong>Location:</strong> Kot Village, Dadri, Uttar Pradesh, India</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mission-vision">
+                <div class="mv-card">
+                    <div class="mv-icon">🎯</div>
+                    <h3>Our Mission</h3>
+                    <p>To empower rural women farmers through organic agriculture, providing them with sustainable livelihoods while delivering fresh, chemical-free vegetables to communities. We aim to bridge the gap between organic farmers and consumers, creating a transparent and fair marketplace.</p>
+                </div>
+                <div class="mv-card">
+                    <div class="mv-icon">👁️</div>
+                    <h3>Our Vision</h3>
+                    <p>To create a thriving ecosystem of women-led organic farming enterprises across India, where every woman farmer is an entrepreneur, every harvest is sustainable, and every consumer has access to pure, nutritious food. We envision a future where rural women are economically independent and agriculture is in harmony with nature.</p>
+                </div>
+            </div>
+
+            <div class="team-section">
+                <h3 class="sub-section-title">Our Team Impact</h3>
+                <div class="impact-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">Women Farmers Empowered</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">18+</div>
+                        <div class="stat-label">Organic Vegetables</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Organic & Chemical-Free</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">1000+</div>
+                        <div class="stat-label">Happy Customers</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="acknowledgment">
+                <h3 class="sub-section-title">Special Acknowledgment</h3>
+                <div class="ack-content">
+                    <p>We extend our heartfelt gratitude to:</p>
+                    <div class="ack-logos">
+                        <div class="ack-item">
+                            <h4>🏛️ Department of Science and Technology (DST)</h4>
+                            <p>For funding and supporting this transformative project that empowers women farmers and promotes organic agriculture across rural India.</p>
+                        </div>
+                        <div class="ack-item">
+                            <h4>🎓 JSS Academy of Technical Education, Noida</h4>
+                            <p>For providing institutional support, research facilities, and technical expertise that made this project possible.</p>
+                        </div>
+                        <div class="ack-item">
+                            <h4>🏫 JSS University Noida</h4>
+                            <p>For their continuous support, guidance, and commitment to social entrepreneurship and community development initiatives.</p>
+                        </div>
+                    </div>
+                    <p class="ack-footer">This project is a testament to what can be achieved when government, academia, and community work together towards a common goal of empowerment and sustainability.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-choose" id="benefits">
+        <h2 class="section-title" style="color: white; -webkit-text-fill-color: white;">Health Benefits of Organic Vegetables</h2>
+        <p class="section-subtitle" style="color: #ff69b4;">Nature's gift for your wellness journey</p>
+        <div class="benefits-grid">
+            <div class="benefit-item">
+                <h3>🥗 Rich in Nutrients</h3>
+                <p>Higher vitamin and mineral content compared to conventional produce. Studies show up to 50% more antioxidants!</p>
+            </div>
+            <div class="benefit-item">
+                <h3>🛡️ No Harmful Chemicals</h3>
+                <p>Free from synthetic pesticides, fertilizers, and GMOs. Pure, clean food as nature intended.</p>
+            </div>
+            <div class="benefit-item">
+                <h3>💪 Boosts Immunity</h3>
+                <p>Natural antioxidants and phytonutrients strengthen your immune system and promote overall wellness.</p>
+            </div>
+            <div class="benefit-item">
+                <h3>🌍 Better for Environment</h3>
+                <p>Sustainable farming practices protect soil, water, and biodiversity. Choose organic, save the planet!</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Your Cart 🛒</h2>
+            <span class="close-cart" onclick="toggleCart()">✕</span>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart-msg">Your cart is empty!<br>Start shopping now 🌿</div>
+        </div>
+        <div class="cart-total">
+            Total: ₹<span id="cartTotal">0</span>
+        </div>
+        <button class="checkout-btn" onclick="openPayment()">Proceed to Payment 💳</button>
+    </div>
+
+    <div class="payment-modal" id="paymentModal">
+        <div class="payment-content">
+            <h2>🎉 Scan to Pay</h2>
+            <p><strong>Somay Raj Singh</strong></p>
+            <p>UPI ID: 8006180086@ptsbi</p>
+            <img src="https://i.ibb.co/wZ8nntG/empowerher-qr.png" alt="Payment QR Code" class="qr-code">
+            <p style="margin-top: 1.5rem; font-size: 1.3rem; font-weight: bold; color: #ff1493;">Total Amount: ₹<span id="paymentTotal">0</span></p>
+            <p style="color: #666; font-size: 0.95rem; margin-top: 1.5rem;">📱 After payment, please WhatsApp your order details and payment screenshot to confirm your order.</p>
+            <button class="cta-button" onclick="closePayment()" style="margin-top: 1.5rem;">Close</button>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <h3 style="font-size: 1.8rem; margin-bottom: 1rem;">🌿 EmpowHer Organics</h3>
+        <p style="color: #ff69b4; font-size: 1.1rem; font-weight: 600;">Rooted in Nature for Your Incredible Health</p>
+        <p style="margin-top: 2rem; font-size: 1.1rem;">📞 Contact: Somay Raj Singh | 💳 UPI: 8006180086@ptsbi</p>
+        <p style="margin-top: 1rem; color: #ff69b4;">Empowering women farmers, nourishing communities 💗</p>
+        <p style="margin-top: 2rem; opacity: 0.8;">&copy; 2025 EmpowHer Organics. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const vegetables = [
+            {name: "Tomatoes (Tamatar)", desc: "Fresh & juicy red tomatoes", basePrice: 40, img: "https://images.unsplash.com/photo-1597362925123-77861d3fbac7?w=400"},
+            {name: "Potatoes (Aloo)", desc: "Farm fresh potatoes", basePrice: 30, img: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400"},
+            {name: "Onions (Pyaz)", desc: "Premium quality onions", basePrice: 35, img: "https://images.unsplash.com/photo-1552661397-d2c1a539f7d9?w=400"},
+            {name: "Brinjal (Baingan)", desc: "Fresh & glossy brinjal", basePrice: 45, img: "https://images.unsplash.com/photo-1585937423289-da44ee9319cf?w=400"},
+            {name: "Okra (Bhindi)", desc: "Tender & fresh okra", basePrice: 50, img: "https://images.unsplash.com/photo-1603105037880-880cd4edfb0d?w=400"},
+            {name: "Spinach (Palak)", desc: "Rich in iron spinach", basePrice: 40, img: "https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=400"},
+            {name: "Cauliflower (Phool Gobi)", desc: "Fresh & white cauliflower", basePrice: 50, img: "https://images.unsplash.com/photo-1587735243615-c03f25aaff15?w=400"},
+            {name: "Cabbage (Patta Gobi)", desc: "Fresh & crunchy cabbage", basePrice: 35, img: "https://images.unsplash.com/photo-1603048588665-791ca8aea617?w=400"},
+            {name: "Capsicum (Shimla Mirch)", desc: "Colorful bell peppers", basePrice: 80, img: "https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?w=400"},
+            {name: "Carrots (Gajar)", desc: "Sweet & crunchy carrots", basePrice: 45, img: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400"},
+            {name: "Beetroot (Chukandar)", desc: "Rich & earthy beetroot", basePrice: 50, img: "https://images.unsplash.com/photo-1552659219-4ba4f8d54e8b?w=400"},
+            {name: "Bottle Gourd (Lauki)", desc: "Light & nutritious", basePrice: 35, img: "https://images.unsplash.com/photo-1595853035070-59a39fe84de9?w=400"},
+            {name: "Ridge Gourd (Turai)", desc: "Fresh & tender", basePrice: 40, img: "https://images.unsplash.com/photo-1598030427121-0e6c2e2d3597?w=400"},
+            {name: "Green Beans (Sem Phali)", desc: "Tender & sweet beans", basePrice: 60, img: "https://images.unsplash.com/photo-1568584711271-e88a8999a80a?w=400"},
+            {name: "Cucumber (Kheera)", desc: "Crisp & refreshing", basePrice: 30, img: "https://images.unsplash.com/photo-1585937424481-0a5d5e4e95b7?w=400"},
+            {name: "Pumpkin (Kaddu)", desc: "Sweet & nutritious", basePrice: 40, img: "https://images.unsplash.com/photo-1570586437263-ab629fccc818?w=400"},
+            {name: "Radish (Mooli)", desc: "Crisp white radish", basePrice: 35, img: "https://images.unsplash.com/photo-1597999850283-19ef94bc6b0e?w=400"},
+            {name: "Green Chillies (Hari Mirch)", desc: "Spicy & fresh", basePrice: 60, img: "https://images.unsplash.com/photo-1583663183725-c4667e17e88e?w=400"}
+        ];
+
+        let cart = [];
+
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = vegetables.map((veg, i) => `
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('${veg.img}')">
+                        <span class="product-badge">✓ Certified Organic</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>${veg.name}</h3>
+                        <p class="product-desc">${veg.desc}</p>
+                        <div class="price-section">
+                            <span class="price">₹<span id="price-${i}">${veg.basePrice}</span>/kg</span>
+                        </div>
+                        <div class="quantity-selector">
+                            <button class="qty-btn active" onclick="selectQty(${i}, 1)">1 kg</button>
+                            <button class="qty-btn" onclick="selectQty(${i}, 2)">2 kg</button>
+                            <button class="qty-btn" onclick="selectQty(${i}, 3)">3 kg</button>
+                            <button class="qty-btn" onclick="selectQty(${i}, 5)">5 kg</button>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(${i})">Add to Cart 🛒</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        let selectedQty = {};
+        vegetables.forEach((v, i) => selectedQty[i] = 1);
+
+        function selectQty(index, qty) {
+            selectedQty[index] = qty;
+            const card = document.querySelectorAll('.product-card')[index];
+            card.querySelectorAll('.qty-btn').forEach(btn => btn.classList.remove('active'));
+            card.querySelectorAll('.qty-btn')[{1:0, 2:1, 3:2, 5:3}[qty]].classList.add('active');
+            document.getElementById(`price-${index}`).textContent = vegetables[index].basePrice * qty;
+        }
+
+        function addToCart(index) {
+            const veg = vegetables[index];
+            const qty = selectedQty[index];
+            cart.push({...veg, quantity: qty, totalPrice: veg.basePrice * qty});
+            updateCart();
+            
+            // Show success message
+            const btn = document.querySelectorAll('.add-to-cart')[index];
+            const originalText = btn.textContent;
+            btn.textContent = '✅ Added!';
+            btn.style.background = 'linear-gradient(135deg, #4a7c2c, #5fa037)';
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.style.background = 'linear-gradient(135deg, #ff1493, #ff69b4)';
+            }, 1500);
+        }
+
+        function updateCart() {
+            document.getElementById('cartCount').textContent = cart.length;
+            const cartItems = document.getElementById('cartItems');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div class="empty-cart-msg">Your cart is empty!<br>Start shopping now 🌿</div>';
+            } else {
+                cartItems.innerHTML = cart.map((item, i) => `
+                    <div class="cart-item">
+                        <img src="${item.img}" alt="${item.name}" class="cart-item-img">
+                        <div class="cart-item-info">
+                            <strong>${item.name}</strong>
+                            <p>${item.quantity}kg × ₹${item.basePrice}</p>
+                            <p style="color: #ff1493; font-weight: bold;">₹${item.totalPrice}</p>
+                        </div>
+                        <button onclick="removeFromCart(${i})" style="border: none; background: none; cursor: pointer; font-size: 1.5rem; color: #ff1493; transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.3)'" onmouseout="this.style.transform='scale(1)'">🗑️</button>
+                    </div>
+                `).join('');
+            }
+            
+            const total = cart.reduce((sum, item) => sum + item.totalPrice, 0);
+            document.getElementById('cartTotal').textContent = total;
+            document.getElementById('paymentTotal').textContent = total;
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function toggleCart() {
+            document.getElementById('cartSidebar').classList.toggle('active');
+        }
+
+        function openPayment() {
+            if (cart.length === 0) {
+                alert('🛒 Your cart is empty! Please add some vegetables first.');
+                return;
+            }
+            document.getElementById('paymentModal').classList.add('active');
+        }
+
+        function closePayment() {
+            document.getElementById('paymentModal').classList.remove('active');
+        }
+
+        // Close cart when clicking outside
+        document.addEventListener('click', function(e) {
+            const cart = document.getElementById('cartSidebar');
+            const cartIcon = document.querySelector('.cart-icon');
+            if (cart.classList.contains('active') && !cart.contains(e.target) && !cartIcon.contains(e.target)) {
+                cart.classList.remove('active');
+            }
+        });
+
+        // Initialize
+        renderProducts();
+    </script>
+</body>
+</html>
